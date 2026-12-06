@@ -63,13 +63,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - run: npm ci
 
       - name: 구문 검사
         run: |
-          find src smoke-http.mjs -name '*.js' -o -name '*.mjs' | while read -r f; do
+          find src -name '*.js' -o -name '*.mjs' | while read -r f; do
             node --check "$f" || exit 1
           done
 
